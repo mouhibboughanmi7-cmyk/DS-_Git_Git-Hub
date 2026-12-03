@@ -40,7 +40,11 @@ def modifier_tache():
     if len(taches) == 0:
         return
 
-    numero = int(input("Donner le numéro de la tâche à modifier : "))
+    try:
+        numero = int(input("Donner le numéro de la tâche à modifier : "))
+    except ValueError:
+        print("Erreur : veuillez saisir un numéro valide.")
+        return
 
     for tache in taches:
         if tache["numero"] == numero:
@@ -62,7 +66,11 @@ def supprimer_tache():
     if len(taches) == 0:
         return
 
-    numero = int(input("Donner le numéro de la tâche à supprimer : "))
+    try:
+        numero = int(input("Donner le numéro de la tâche à supprimer : "))
+    except ValueError:
+        print("Erreur : veuillez saisir un numéro valide.")
+        return
 
     for tache in taches:
         if tache["numero"] == numero:
