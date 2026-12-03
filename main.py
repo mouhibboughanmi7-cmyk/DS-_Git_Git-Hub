@@ -96,12 +96,19 @@ def terminer_tache():
     if len(taches) == 0:
         return
 
-    numero = int(input("Donner le numéro de la tâche terminée : "))
+    try:
+        numero = int(input("Donner le numéro de la tâche terminée : "))
+    except ValueError:
+        print("Erreur : veuillez saisir un numéro valide.")
+        return
 
     for tache in taches:
         if tache["numero"] == numero:
-            tache["etat"] = "Terminée"
-            print("Tâche marquée comme terminée.")
+            if tache["etat"] == "Terminée":
+                print("Cette tâche est déjà terminée.")
+            else:
+                tache["etat"] = "Terminée"
+                print("Félicitations ! Tâche marquée comme terminée.")
             return
 
     print("Erreur : numéro de tâche inexistant.")
